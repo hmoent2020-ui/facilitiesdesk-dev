@@ -1,4 +1,5 @@
 import { Bell, Calendar, LogOut, Menu, Settings, User } from "lucide-react";
+import Image from "next/image";
 
 
 export const Header: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle }) => {
@@ -14,9 +15,7 @@ export const Header: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle })
           </button>
           
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-linear-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-md">
-              <span className="text-white font-bold text-sm">MM</span>
-            </div>
+            <Image src="/images/logo.png" width={100} height={100} alt="logo" />
             <h1 className="text-xl lg:text-2xl font-semibold bg-linear-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
               Facilities Desk
             </h1>
