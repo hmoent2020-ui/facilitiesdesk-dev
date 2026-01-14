@@ -1,5 +1,6 @@
-import { Bell, Calendar, LogOut, Menu, Settings, User } from "lucide-react";
+import { Bell, Calendar, Menu, Settings, User } from "lucide-react";
 import Image from "next/image";
+import { LogoutButton } from "./LogoutButton";
 
 
 export const Header: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle }) => {
@@ -15,7 +16,7 @@ export const Header: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle })
           </button>
           
           <div className="flex items-center gap-3">
-            <Image src="/images/logo.png" width={100} height={100} alt="logo" />
+            <Image src="/images/main_logo.png" width={100} height={100} alt="logo" />
             <h1 className="text-xl lg:text-2xl font-semibold bg-linear-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
               Facilities Desk
             </h1>
@@ -34,13 +35,14 @@ export const Header: React.FC<{ onMenuToggle: () => void }> = ({ onMenuToggle })
             <Settings size={20} className="text-slate-600 group-hover:text-amber-600" />
           </button>
           
-          <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-slate-100 to-slate-50 rounded-lg border border-slate-200">
+          <div className="hidden sm:flex items-center gap-2 px-3 py-2 bg-linear-to-r from-slate-100 to-slate-50 rounded-lg border border-slate-200">
             <User size={18} className="text-slate-600" />
             <span className="text-sm font-medium text-slate-700">Super user</span>
           </div>
           
           <button className="p-2 hover:bg-rose-50 rounded-lg transition-all duration-200 group hidden sm:block">
-            <LogOut size={20} className="text-slate-600 group-hover:text-rose-600" />
+            <LogoutButton className="text-slate-600" />
+            {/* <LogOut size={20} className="" /> */}
           </button>
         </div>
       </div>
