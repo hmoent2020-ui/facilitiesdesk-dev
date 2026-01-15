@@ -1,4 +1,5 @@
-"use client"
+"use client";
+
 import { ChevronDown, ChevronRight, File, Folder, FolderOpen } from "lucide-react";
 import { useState } from "react";
 import { SideBarTextType } from "../sidebar/types";
@@ -26,20 +27,23 @@ export const NavigationItem: React.FC<{
   return (
     <div className="select-none">
       <div
-        className={`flex items-center gap-2 px-3 py-2.5 cursor-pointer transition-all duration-200 rounded-lg mx-2 group
+        className={`
+          flex items-center gap-2 px-3 py-2.5 cursor-pointer 
+          transition-base rounded-lg mx-2 group
           ${isSelected 
-            ? 'bg-linear-to-r from-amber-100 to-orange-50 text-amber-900 shadow-sm' 
-            : 'hover:bg-slate-50 text-slate-700 hover:text-slate-900'
-          }`}
+            ? 'bg-primary-muted text-primary shadow-sm border border-primary/20' 
+            : 'hover:bg-muted text-text-secondary hover:text-text-primary'
+          }
+        `}
         style={{ paddingLeft: `${level * 16 + 12}px` }}
         onClick={handleClick}
       >
         {hasChildren && (
-          <button className="p-0.5 hover:bg-slate-200 rounded transition-colors">
+          <button className="p-0.5 hover:bg-surface-elevated rounded transition-base">
             {isExpanded ? (
-              <ChevronDown size={16} className="text-slate-600" />
+              <ChevronDown size={16} className="text-text-tertiary" />
             ) : (
-              <ChevronRight size={16} className="text-slate-600" />
+              <ChevronRight size={16} className="text-text-tertiary" />
             )}
           </button>
         )}
@@ -47,24 +51,24 @@ export const NavigationItem: React.FC<{
         {!hasChildren && item.type === 'folder' && (
           <div className="w-5" />
         )}
-
+        
         {item.type === 'folder' ? (
           isExpanded ? (
-            <FolderOpen size={18} className="text-amber-600 shrink-0" />
+            <FolderOpen size={18} className="text-secondary shrink-0" />
           ) : (
-            <Folder size={18} className="text-amber-600 shrink-0" />
+            <Folder size={18} className="text-secondary shrink-0" />
           )
         ) : (
-          <File size={18} className="text-slate-400 shrink-0" />
+          <File size={18} className="text-text-tertiary shrink-0" />
         )}
-
+        
         <span className={`text-sm flex-1 truncate ${isSelected ? 'font-medium' : 'font-normal'}`}>
           {item.name}
         </span>
       </div>
-
+      
       {isExpanded && hasChildren && (
-        <div className="transition-all duration-200">
+        <div className="transition-smooth">
           {item.children?.map((child: SideBarTextType) => (
             <NavigationItem
               key={child.id}

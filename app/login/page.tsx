@@ -1,9 +1,9 @@
-// Create this file: app/login/page.tsx
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import { Eye, EyeOff, Lock, User, AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import Image from 'next/image';
 
 export default function LoginPage() {
   const [username, setUsername] = useState('');
@@ -30,50 +30,58 @@ export default function LoginPage() {
   const isFormValid = username.trim() !== '' && password.trim() !== '';
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-amber-50 via-orange-50 to-amber-100 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-surface-sunken p-4">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-amber-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-orange-200 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary/10 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse" style={{ animationDelay: '1s' }} />
       </div>
 
       <div className="w-full max-w-md relative z-10">
         {/* Logo and Title */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-linear-to-br from-amber-500 to-orange-600 rounded-2xl shadow-lg mb-4 transform hover:scale-105 transition-transform">
-            <Lock className="w-8 h-8 text-white" />
+        <div className="text-center mb-8 animate-fade-in">
+          <div className="inline-flex items-center justify-center rounded-2xl shadow-lg mb-4 transform hover:scale-105 transition-transform">
+            <Image
+              className="text-white"
+              src="/images/logo.png"
+              alt="Facilities Desk Logo"
+              width={80}
+              height={80}
+            />
           </div>
-          <h1 className="text-3xl font-bold text-slate-800 mb-2">Facilities Desk</h1>
-          <p className="text-slate-600">Sign in to manage your facilities</p>
+          <h1 className="text-3xl font-bold text-text-primary mb-2">
+            Facilities Desk
+          </h1>
+          <p className="text-text-secondary">Sign in to manage your facilities</p>
         </div>
 
         {/* Login Card */}
-        <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+        <div className="bg-card rounded-2xl shadow-xl overflow-hidden border border-border">
           {/* Card Header */}
-          <div className="bg-linear-to-r from-amber-500 to-orange-600 px-6 py-4">
-            <h2 className="text-xl font-semibold text-white">Login</h2>
+          <div className="gradient-primary px-6 py-4">
+            <h2 className="text-xl font-semibold text-primary-foreground">Login</h2>
           </div>
 
           {/* Form */}
           <div className="p-6 space-y-5">
             {/* Error Alert */}
             {error && (
-              <div className="flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-lg animate-shake">
-                <AlertCircle className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4 bg-destructive-muted border border-destructive/20 rounded-lg animate-shake">
+                <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
                 <div className="flex-1">
-                  <p className="text-sm text-red-800 font-medium">{error}</p>
+                  <p className="text-sm text-destructive font-medium">{error}</p>
                 </div>
               </div>
             )}
 
             {/* Username Field */}
             <div className="space-y-2">
-              <label htmlFor="username" className="block text-sm font-medium text-slate-700">
-                Username <span className="text-red-500">*</span>
+              <label htmlFor="username" className="block text-sm font-medium text-text-primary">
+                Username <span className="text-destructive">*</span>
               </label>
-              <div className={`relative group ${focusedField === 'username' ? 'ring-2 ring-amber-500 rounded-lg' : ''}`}>
+              <div className={`relative group ${focusedField === 'username' ? 'ring-2 ring-ring rounded-lg' : ''}`}>
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <User className={`w-5 h-5 transition-colors ${focusedField === 'username' ? 'text-amber-600' : 'text-slate-400'}`} />
+                  <User className={`w-5 h-5 transition-base ${focusedField === 'username' ? 'text-primary' : 'text-text-tertiary'}`} />
                 </div>
                 <input
                   id="username"
@@ -84,7 +92,15 @@ export default function LoginPage() {
                   onChange={(e) => setUsername(e.target.value)}
                   onFocus={() => setFocusedField('username')}
                   onBlur={() => setFocusedField(null)}
-                  className="block w-full pl-10 pr-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400"
+                  className="
+                    block w-full pl-10 pr-4 py-3 
+                    border border-input rounded-lg 
+                    focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent 
+                    transition-base 
+                    bg-muted focus:bg-background 
+                    text-text-primary 
+                    placeholder:text-text-tertiary
+                  "
                   placeholder="Enter your username"
                   disabled={isLoading}
                   autoComplete="username"
@@ -94,12 +110,12 @@ export default function LoginPage() {
 
             {/* Password Field */}
             <div className="space-y-2">
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700">
-                Password <span className="text-red-500">*</span>
+              <label htmlFor="password" className="block text-sm font-medium text-text-primary">
+                Password <span className="text-destructive">*</span>
               </label>
-              <div className={`relative group ${focusedField === 'password' ? 'ring-2 ring-amber-500 rounded-lg' : ''}`}>
+              <div className={`relative group ${focusedField === 'password' ? 'ring-2 ring-ring rounded-lg' : ''}`}>
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                  <Lock className={`w-5 h-5 transition-colors ${focusedField === 'password' ? 'text-amber-600' : 'text-slate-400'}`} />
+                  <Lock className={`w-5 h-5 transition-base ${focusedField === 'password' ? 'text-primary' : 'text-text-tertiary'}`} />
                 </div>
                 <input
                   id="password"
@@ -115,7 +131,15 @@ export default function LoginPage() {
                       handleSubmit(e);
                     }
                   }}
-                  className="block w-full pl-10 pr-12 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400"
+                  className="
+                    block w-full pl-10 pr-12 py-3 
+                    border border-input rounded-lg 
+                    focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent 
+                    transition-base 
+                    bg-muted focus:bg-background 
+                    text-text-primary 
+                    placeholder:text-text-tertiary
+                  "
                   placeholder="Enter your password"
                   disabled={isLoading}
                   autoComplete="current-password"
@@ -123,14 +147,15 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-slate-100 rounded-r-lg transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center hover:bg-muted rounded-r-lg transition-base"
                   disabled={isLoading}
                   tabIndex={-1}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? (
-                    <EyeOff className="w-5 h-5 text-slate-500 hover:text-slate-700" />
+                    <EyeOff className="w-5 h-5 text-text-secondary hover:text-text-primary" />
                   ) : (
-                    <Eye className="w-5 h-5 text-slate-500 hover:text-slate-700" />
+                    <Eye className="w-5 h-5 text-text-secondary hover:text-text-primary" />
                   )}
                 </button>
               </div>
@@ -140,7 +165,7 @@ export default function LoginPage() {
             <div className="flex items-center justify-end">
               <button
                 type="button"
-                className="text-sm text-amber-600 hover:text-amber-700 font-medium transition-colors hover:underline"
+                className="text-sm text-primary hover:text-primary-hover font-medium transition-base hover:underline"
                 disabled={isLoading}
                 onClick={() => alert('Please contact your system administrator')}
               >
@@ -153,7 +178,16 @@ export default function LoginPage() {
               type="button"
               onClick={handleSubmit}
               disabled={isLoading || !isFormValid}
-              className="w-full flex items-center justify-center gap-2 bg-linear-to-r from-amber-500 to-orange-600 text-white font-semibold py-3 px-4 rounded-lg hover:from-amber-600 hover:to-orange-700 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transform hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg hover:shadow-xl"
+              className="
+                w-full flex items-center justify-center gap-2 
+                gradient-primary text-primary-foreground 
+                font-semibold py-3 px-4 rounded-lg 
+                hover:opacity-90 
+                focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 
+                disabled:opacity-50 disabled:cursor-not-allowed 
+                transform hover:scale-[1.02] active:scale-[0.98] 
+                transition-base shadow-lg hover:shadow-xl
+              "
             >
               {isLoading ? (
                 <>
@@ -170,8 +204,8 @@ export default function LoginPage() {
           </div>
 
           {/* Footer */}
-          <div className="px-6 py-4 bg-slate-50 border-t border-slate-200">
-            <p className="text-xs text-center text-slate-600">
+          <div className="px-6 py-4 bg-muted border-t border-border">
+            <p className="text-xs text-center text-text-secondary">
               Protected by industry-standard security measures
             </p>
           </div>
@@ -179,25 +213,14 @@ export default function LoginPage() {
 
         {/* Bottom Info */}
         <div className="mt-6 text-center">
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-text-secondary">
             Need help? Contact your system administrator
           </p>
-          <p className="text-xs text-slate-500 mt-2">
-            © {new Date().getFullYear()} Tecnoteca srl. All rights reserved.
+          <p className="text-xs text-text-tertiary mt-2">
+            © {new Date().getFullYear()} Max-Migold Facilities Desk. All rights reserved.
           </p>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes shake {
-          0%, 100% { transform: translateX(0); }
-          25% { transform: translateX(-8px); }
-          75% { transform: translateX(8px); }
-        }
-        .animate-shake {
-          animation: shake 0.4s ease-in-out;
-        }
-      `}</style>
     </div>
   );
 }

@@ -1,18 +1,14 @@
 // app/page.tsx
-
 "use client"
-
 import React, { useState } from 'react';
-import { 
-  ChevronRight,  
-} from 'lucide-react';
-import { SearchBar } from './components/SearchBar';
-import { Header } from './components/Header';
-import { sideBarData } from './components/sidebar/data';
-import { Sidebar } from './components/sidebar/SideBar';
-import { FileDetailsView } from './components/FileDetailsView';
-import { EmptyState } from './components/EmptyState';
-import { SideBarTextType } from './components/sidebar/types';
+import { ChevronRight } from 'lucide-react';
+import { SearchBar } from './_components/SearchBar';
+import { Header } from './_components/Header';
+import { sideBarData } from './_components/sidebar/data';
+import { Sidebar } from './_components/sidebar/SideBar';
+import { FileDetailsView } from './_components/FileDetailsView';
+import { EmptyState } from './_components/EmptyState';
+import { SideBarTextType } from './_components/sidebar/types';
 
 // ==================== MAIN VIEW COMPONENT ====================
 const MainView: React.FC<{
@@ -22,14 +18,13 @@ const MainView: React.FC<{
   onSearchClear: () => void;
 }> = ({ selectedFile, searchQuery, onSearchChange, onSearchClear }) => {
   return (
-    <main className="flex-1 flex flex-col overflow-hidden bg-linear-to-br from-white to-slate-50">
+    <main className="flex-1 flex flex-col overflow-hidden bg-linear-to-br from-background to-surface-elevated">
       <SearchBar
         searchQuery={searchQuery}
         onSearchChange={onSearchChange}
         onClear={onSearchClear}
       />
-
-      <div className="flex-1 overflow-auto p-4 lg:p-6">
+      <div className="flex-1 overflow-auto p-4 lg:p-6 custom-scrollbar">
         {selectedFile ? (
           <FileDetailsView file={selectedFile} />
         ) : (
@@ -55,10 +50,11 @@ const Page: React.FC = () => {
   };
 
   return (
-    <div className="h-screen flex flex-col bg-linear-to-br from-slate-50 to-slate-100 overflow-hidden">
+    <div className="h-screen flex flex-col bg-gradient-to-br from-surface-base to-surface-elevated overflow-hidden">
       <Header onMenuToggle={() => setIsMobileMenuOpen(!isMobileMenuOpen)} />
-
+      
       <div className="flex-1 flex overflow-hidden relative">
+        {/* Desktop Sidebar */}
         <Sidebar
           isOpen={isSidebarOpen}
           onClose={() => setIsSidebarOpen(false)}
@@ -67,6 +63,7 @@ const Page: React.FC = () => {
           selectedId={selectedFile?.id || null}
         />
 
+        {/* Mobile Sidebar */}
         <Sidebar
           isOpen={isMobileMenuOpen}
           onClose={() => setIsMobileMenuOpen(false)}
@@ -76,15 +73,18 @@ const Page: React.FC = () => {
           selectedId={selectedFile?.id || null}
         />
 
+        {/* Sidebar Toggle Button (Desktop) */}
         {!isSidebarOpen && (
           <button
             onClick={() => setIsSidebarOpen(true)}
-            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 p-2 bg-white hover:bg-amber-50 border border-slate-200 rounded-r-lg shadow-md transition-all duration-200 group"
+            className="hidden lg:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 p-2 bg-card hover:bg-secondary-muted border border-border rounded-r-lg shadow-md transition-base group focus-ring"
+            aria-label="Open sidebar"
           >
-            <ChevronRight size={20} className="text-slate-600 group-hover:text-amber-600" />
+            <ChevronRight size={20} className="text-text-secondary group-hover:text-secondary" />
           </button>
         )}
 
+        {/* Main Content Area */}
         <MainView
           selectedFile={selectedFile}
           searchQuery={searchQuery}
@@ -92,22 +92,6 @@ const Page: React.FC = () => {
           onSearchClear={() => setSearchQuery('')}
         />
       </div>
-
-      <style>{`
-        .custom-scrollbar::-webkit-scrollbar {
-          width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-          background: #f1f5f9;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-          background: #cbd5e1;
-          border-radius: 3px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-          background: #94a3b8;
-        }
-      `}</style>
     </div>
   );
 };
