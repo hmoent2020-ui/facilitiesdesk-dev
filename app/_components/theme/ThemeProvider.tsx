@@ -1,6 +1,5 @@
 "use client";
-
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState, useMemo } from "react";
 
 type Theme = "light" | "dark" | "system";
 
@@ -19,17 +18,29 @@ export function ThemeProvider({
   children: React.ReactNode;
   defaultTheme?: Theme;
 }) {
-  const [theme, setTheme] = useState<Theme>(defaultTheme);
-  const [resolvedTheme, setResolvedTheme] = useState<"light" | "dark">("light");
-
-  useEffect(() => {
-    // Get stored theme from localStorage
-    const stored = localStorage.getItem("theme") as Theme | null;
-    if (stored) {
-      setTheme(stored);
+  // Initialize theme from localStorage directly in useState
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof window !== "undefined") {
+      const stored = localStorage.getItem("theme") as Theme | null;
+      return stored || defaultTheme;
     }
-  }, []);
+    return defaultTheme;
+  });
 
+  // Calculate resolvedTheme using useMemo instead of useState + useEffect
+  const resolvedTheme = useMemo<"light" | "dark">(() => {
+    if (theme === "system") {
+      if (typeof window !== "undefined") {
+        return window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      return "light";
+    }
+    return theme;
+  }, [theme]);
+
+  // Apply theme to DOM
   useEffect(() => {
     const root = window.document.documentElement;
     
@@ -37,32 +48,20 @@ export function ThemeProvider({
     root.classList.remove("light", "dark");
     root.removeAttribute("data-theme");
 
-    // Determine the resolved theme
-    let effectiveTheme: "light" | "dark" = "light";
-    
-    if (theme === "system") {
-      const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light";
-      effectiveTheme = systemTheme;
-    } else {
-      effectiveTheme = theme;
-    }
-
-    // Apply the theme
-    root.classList.add(effectiveTheme);
-    root.setAttribute("data-theme", effectiveTheme);
-    setResolvedTheme(effectiveTheme);
+    // Apply the resolved theme
+    root.classList.add(resolvedTheme);
+    root.setAttribute("data-theme", resolvedTheme);
 
     // Store theme preference
     localStorage.setItem("theme", theme);
-  }, [theme]);
+  }, [theme, resolvedTheme]);
 
   // Listen for system theme changes when in system mode
   useEffect(() => {
     if (theme !== "system") return;
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    
     const handleChange = () => {
       const root = window.document.documentElement;
       const systemTheme = mediaQuery.matches ? "dark" : "light";
@@ -70,7 +69,6 @@ export function ThemeProvider({
       root.classList.remove("light", "dark");
       root.classList.add(systemTheme);
       root.setAttribute("data-theme", systemTheme);
-      setResolvedTheme(systemTheme);
     };
 
     mediaQuery.addEventListener("change", handleChange);
